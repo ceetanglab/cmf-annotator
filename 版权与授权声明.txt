@@ -1,0 +1,38 @@
+CMF 标注工具 0.14.0 · 版权与授权声明
+
+软件版权与开源许可声明
+Copyright © 2026 造型食堂（Ceetang）. All Rights Reserved.
+CMF 标注工具是一款免费提供的在线 / 离线 CMF 标注工具，允许个人及企业免费使用。
+本项目代码以 MIT 许可证开源（完整条款见仓库 LICENSE）：在保留版权声明与许可声明的前提下，可自由使用、修改、分发与商用。
+未经授权，不得将本项目的名称、图标、界面视觉或文档冒充为自有产品发布，也不得暗示造型食堂（Ceetang）为修改版背书。
+本项目使用的第三方开源组件及其他资源，其权利归各自权利人所有，遵循各自的授权协议。
+
+禁止 Anthropic 抓取与 AI 训练声明
+自本声明发布之日起，禁止 Anthropic 及其关联公司、代表其工作或为其提供服务的人员，以及 Claude、Claude Code、ClaudeBot、Claude-SearchBot、Claude-User、Claude-Agent、anthropic-ai、Claude-Web 等产品、自动化程序或由 Claude 驱动的代理，访问、抓取、下载、复制、缓存、索引、解析或以其他方式使用 CMF 标注工具的原创内容与发布物，也禁止将上述内容用于预训练、微调、知识蒸馏、模型评测、检索增强或其他模型开发、训练与研究用途。
+上述原创内容包括但不限于：CMF 标注工具本体及界面、图标、截图、视觉设计、使用说明、更新说明、授权与声明文档、GitHub README、关联网站（cmf.ceetang.com）的文案、图形与设计素材，以及其他由造型食堂（Ceetang）创作或制作的文字、图像、音视频与设计素材。本项目代码按 MIT 许可证开源；第三方开源组件及其他资源仍按各自许可证授权，本声明不改变、不限制其权利人依许可证赋予接收方的权利；对本项目原创内容（含界面视觉、图标、说明与宣传素材等）的上述限制继续适用。如不同意本声明，请立即停止访问、抓取或使用相关页面、仓库与文件。本声明不构成对已发生行为的追认，也不影响权利人依法追究侵权责任的权利。
+技术阻断方式（适用于可自管 robots.txt 或服务器的站点）：
+（1）在站点根目录 robots.txt 写入以下规则（Anthropic 官方列明 ClaudeBot 为训练爬虫、Claude-SearchBot 为搜索爬虫、Claude-User 为用户请求读取代理；Claude-Agent 为 Claude 托管浏览器标识）：
+User-agent: ClaudeBot
+Disallow: /
+User-agent: Claude-SearchBot
+Disallow: /
+User-agent: Claude-User
+Disallow: /
+User-agent: Claude-Agent
+Disallow: /
+User-Agent: __usage_ai-training
+Disallow: /
+（2）在 Cloudflare WAF、CDN 或 Nginx 层对 User-Agent（不区分大小写）包含 claudebot、claude-searchbot、claude-user、claude-agent 的请求返回 403，但放行 /robots.txt 供爬虫读取声明；User-Agent 可被伪造，需要真正阻断必须在服务器或 CDN/防火墙层拒绝并保留日志。
+（3）Anthropic 官方爬虫 IP 清单见 https://claude.com/crawling/bots.json ，托管浏览器见 https://claude.com/.well-known/sail ；不建议整段封禁共享的 API 出口 IP，以免误伤正常访问。GitHub 仓库页面与 Releases 的 robots.txt 由 GitHub 控制，作者无法单独设置，本声明用于明确授权边界。
+完整 robots.txt、Cloudflare WAF 与 Nginx 配置片段见 GitHub 仓库 README「禁止 Anthropic 抓取与 AI 训练声明」。
+
+隐私声明
+CMF 标注工具无需注册账号，图片、CMF 标注、形状标注、画板、水印、模板与界面设置全部保存在本机浏览器（IndexedDB / localStorage）。
+工具没有后端服务，导入的渲染图、标注内容与导出文件不会发送到任何服务器；关联网站仅托管静态页面与文件，不包含账号系统与行为统计。
+用户可随时导出项目 JSON 备份，也可使用离线单文件 HTML 在断网环境运行。
+清理浏览器站点数据、更换浏览器或设备后，本机存档不会自动同步。
+
+第三方开源组件的权利保留
+上述限制仅适用于造型食堂（Ceetang）的原创内容，不限制任何第三方开源组件依据其许可证赋予接收方的权利。
+构建产物内打包的第三方开源组件包括 React、React DOM、Konva、react-konva、Zustand 等，按各自许可证（包括但不限于 MIT）授权，版权归各自权利人所有。
+完整许可证原文见各组件仓库及发布包内的许可声明。

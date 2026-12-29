@@ -5,5 +5,5 @@
 *.jpg binary
 *.png binary
 
-# 仓库根的单文件产物：构建生成，不参与语言统计，diff 里折叠起来
-cmf-annotator.html -diff linguist-generated
+# releases/ 里的单文件产物：构建生成，不参与语言统计，diff 里折叠起来
+releases/cmf-annotator.html -diff linguist-generated

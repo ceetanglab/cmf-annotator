@@ -8,7 +8,7 @@
 
 **方式一：下载后用**（断网也能用）
 
-1. 打开 [`cmf-annotator.html`](cmf-annotator.html)，点右上角 **Download raw file** 下载（或右键「链接另存为」）
+1. 打开 [`releases/cmf-annotator.html`](releases/cmf-annotator.html)，点右上角 **Download raw file** 下载（或右键「链接另存为」）
 2. 双击，用 Chrome / Edge 打开
 3. 把渲染图拖进窗口（或 `Ctrl/⌘ + V` 直接粘贴截图）就能开始标
 
@@ -25,7 +25,8 @@
 
 ## 说明
 
-完整教程见 [`docs/使用说明.md`](docs/使用说明.md)：界面布局、形状标注、画板与多图导出、存档、快捷键、常见问题。
+完整教程见 [`docs/使用说明.md`](docs/使用说明.md)：界面布局、形状标注、画板与多图导出、存档、快捷键、常见问题。  
+历史版本更新记录见 [`docs/changelog/`](docs/changelog/)。
 
 ## 关于存档
 
@@ -33,7 +34,7 @@
 
 ## 反馈
 
-关注「造型食堂」公众号留言（工具内「关于」卡片可点开二维码）。
+关注「造型食堂」公众号留言（点左栏底部「关于/帮助」展开即可看到二维码）。
 
 ## 版权与授权
 

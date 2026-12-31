@@ -1,10 +1,12 @@
 # CMF 标注工具
 
-把渲染图变成一张可以直接交付的 **CMF 标注总表**：在图上拉引线标注部件、填写材质与工艺参数、套上项目信息栏，一键导出 PNG / PDF / 分层 SVG。
+**在浏览器中给产品渲染图拉引线标注材质、颜色与工艺，一键导出可交付的 CMF 标注总表。**
 
-纯前端实现，所有计算都在浏览器里完成，**图片不会上传到任何服务器**。
+[造型食堂](https://www.ceetang.com/) 出品 · 中文 / English · 支持离线使用 · 图片不上传服务器
 
-## 使用
+[在线使用](https://cmf.ceetang.com/) · [GitHub 仓库](https://github.com/ceetanglab/cmf-annotator) · [使用说明 / User guide](docs/使用说明.md) · [授权条款 (MIT)](LICENSE) · [更新记录](docs/changelog/) · [二次开发](#二次开发)
+
+## 开始使用
 
 **方式一：下载后用**（断网也能用）
 
@@ -23,6 +25,30 @@
 2. **标**：工具条选「标注」，在图上拖出引线，右栏按 CMF 五栏填部件 / 材质 / 工艺 / 颜色 / 备注
 3. **出图**：左下「导出」选画板与分辨率，导出 PNG / PDF / 分层 SVG
 
+## 能做什么
+
+- **引线标注**：在渲染图上拖出引线，锚点可拖动；引线颜色、粗细、端点（圆点 / 箭头）和标注框样式按全局 + 单条两级设置，改全局会同步到全部标注
+- **CMF 五栏**：名称、颜色（支持潘通色号）、材质、工艺、制作工序、特别说明；常用材质与工艺可点标签快速填入，栏目可自由增删
+- **颜色不靠肉眼**：内置潘通色卡，框里存的是色号，换电脑、发供应商都不跑色
+- **多图拼接**：一次拖入多张图按顺序并排拼接，同一个产品的正面 / 侧面 / 细节图放在一张画布上标
+- **画板**：画布上可放多块画板，各自设比例（A4 / A3 / 方形 / 16:9 / 自由）、底色与像素尺寸，自动画布跟着内容长
+- **形状标注**：矩形 / 圆形 / 箭头等形状辅助圈重点，颜色、描边、填充独立设置
+- **项目信息栏**：图右侧那栏公司 / 部门 / 项目 / 设计师 / 版本号 / 时间 / 颜色 / 材质 / 工艺 / 制作工序 / 特别说明，可增删栏目、拖拽排序、上传品牌 logo
+- **水印 / 模板**：全局水印支持单点与平铺；常用引线样式和栏目结构可存成模板，换项目一键套用
+- **CMF 汇总表**：按材质或部件把当前标注整理成表格，导出 CSV 直接在 Excel / WPS 里用
+- **中英双语界面**：顶栏主题图标旁 `EN / 中` 一键切换，只换界面文案，不动工程数据和导出内容
+- **存档与导出**：工程自动存在本机浏览器，可下载 JSON 备份 / 导入整块恢复；支持 PNG / JPEG / WebP / PDF / 分层 SVG
+
+## 输出格式
+
+| 用途 | 文件 | 说明 |
+| --- | --- | --- |
+| 交付 / 汇报 | PNG / JPEG / WebP | 按画板比例与 DPI 出图，可选「画板原分辨率」1:1 输出 |
+| 打印 / 评审 | PDF | 单页位图 PDF，页面比例与 DPI 可控 |
+| 下游编辑 | SVG | 分层矢量：渲染图、每条标注、项目信息栏、水印各自独立图层，文字可选中直接改字 |
+| 数据交付 | CSV | 「CMF 汇总表」按材质或按部件分类导出，Excel / WPS 直接打开 |
+| 备份 / 迁移 | JSON | 工程存档：图片、标注、形状、画板、信息栏、水印、模板、导出参数全在里面 |
+
 ## 说明
 
 完整教程见 [`docs/使用说明.md`](docs/使用说明.md)：界面布局、形状标注、画板与多图导出、存档、快捷键、常见问题。  
@@ -38,7 +64,7 @@
 
 ## 版权与授权
 
-- 软件版权与开源许可声明、禁止 Anthropic 抓取与 AI 训练声明、隐私声明：见仓库内 [`版权与授权声明.txt`](版权与授权声明.txt)，以及本文下一节「禁止 Anthropic 抓取与 AI 训练声明」。
+- 软件版权与开源许可声明、禁止 Anthropic 抓取与 AI 训练声明、隐私声明：见仓库内 [`版权与授权声明.txt`](版权与授权声明.txt)，以及本文后面「禁止 Anthropic 抓取与 AI 训练声明」。
 - 本项目代码与发布物以 **MIT** 许可证开源，第三方开源组件按各自许可证授权（包括但不限于 MIT）。
 
 ## 二次开发
@@ -134,3 +160,15 @@ server {
 ## 许可证
 
 [MIT](LICENSE) © 2026 造型食堂
+
+## English
+
+CMF Annotator is a browser-based tool by Ceetang for annotating product renderings with CMF callouts — material, color (Pantone) and finish — then exporting a deliverable annotation sheet. Download [`releases/cmf-annotator.html`](releases/cmf-annotator.html) and open it in Chrome or Edge; no install, account or server needed. Everything runs locally: images never leave your browser.
+
+1. Drop in a rendering (multiple images are placed side by side).
+2. Pick the annotation tool, drag a leader line on the canvas, and fill in material / color / finish in the right panel.
+3. Choose an artboard and resolution under Export, then export PNG / JPEG / WebP / PDF / layered SVG or a CMF summary CSV.
+
+Switch the interface between Chinese and English with the **EN / 中** button beside the theme toggle. Projects are saved in your browser — back them up as JSON before switching devices or clearing browser data.
+
+The single-file app and its original documentation are available under the [MIT License](LICENSE). You may use, modify, redistribute and sell copies, including closed-source commercial use, with no obligation to publish your changes. Keep the original copyright and license notices when distributing copies or substantial portions.
